@@ -44,7 +44,25 @@ export async function buscarAluno(req, res) {
 // Dica: os dados do aluno vêm de req.body (nome, email, senhaHash, cidade, frase, planosFuturos)
 // Dica: retorne status 201 com o aluno criado
 export async function criarAluno(req, res) {
-  // implemente aqui
+  // 1. Extraia os campos de req.body: nome, email, senhaHash, cidade, frase, planosFuturos
+  const { nome, email, senhaHash, cidade, frase, planosFuturos } = req.body;
+  // 2. Use prisma.aluno.create() com data e select: selectSemSenha
+  const alunoCriado = prisma.aluno.create({ 
+    data: {nome, email, senhaHash, cidade, frase, planosFuturos}, 
+    select: selectSemSenha,
+  });
+  // 3. Retorne res.status(201).json(alunoCriado)
+  res.status(201).json(alunoCriado);
+}
+
+// 🎯 POST /alunos — cria um novo aluno
+// Dica: use prisma.aluno.create({ data: { ... }, select: selectSemSenha })
+// Dica: os dados do aluno vêm de req.body (nome, email, senhaHash, cidade, frase, planosFuturos)
+// Dica: retorne status 201 com o aluno criado
+export async function criarAluno(req, res) {
+  // 1. Extraia os campos de req.body: nome, email, senhaHash, cidade, frase, planosFuturos
+  // 2. Use prisma.aluno.create() com data e select: selectSemSenha
+  // 3. Retorne res.status(201).json(alunoCriado)
 }
 
 // 🎯 PUT /alunos/:id — atualiza um aluno existente
