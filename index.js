@@ -1,6 +1,7 @@
 import express from 'express';             // importa o Express
 import logger from './middlewares/logger.js';   
 import alunosRouter from './routes/alunos.js'; // importa o router de alunos <- NOVO
+import mensagensRouter from './routes/mensagens.js'; // novo import
 
 const app = express();      // cria a aplicação Express
 const PORT = 3000;          // porta do servidor
@@ -18,6 +19,7 @@ app.get('/status', (req, res) => {
 });
 
 app.use('/alunos', alunosRouter);
+app.use('/mensagens', mensagensRouter); // registra rotas de mensagens
 
 if (process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
