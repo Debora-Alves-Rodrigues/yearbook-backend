@@ -75,7 +75,7 @@ export async function atualizarAluno(req, res) {
       data: { nome, email, senhaHash, cidade, frase, planosFuturos }, 
       select: selectSemSenha,
     });
-    res.status(201).json(aluno);
+    res.status(200).json(aluno);
   } catch (erro) {
     res.status(404).json({ erro: 'Aluno não encontrado' });  // retorna null em vez de quebrar o programa
   }
@@ -95,7 +95,7 @@ export async function deletarAluno(req, res) {
     await prisma.aluno.delete({ 
       where: { id: Number(id) }, 
     });
-    res.status(204).end(alunos);
+    res.status(204).end();
   } catch (erro) {
     res.status(404).json({ erro: 'Aluno não encontrado' });  
     // retorna null em vez de quebrar o programa
