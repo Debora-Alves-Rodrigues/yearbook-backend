@@ -60,8 +60,25 @@ export async function criarAluno(req, res) {
 // Dica: use prisma.aluno.update({ where: { id: Number(id) }, data: { ... }, select: selectSemSenha })
 // Dica: o id vem de req.params, os dados atualizados de req.body
 // Dica: se o aluno não existir, o Prisma lança um erro — use try/catch
+
 export async function atualizarAluno(req, res) {
-  // implemente aqui
+  // 1. Extraia o id de req.params
+  const { id } = req.params;
+  // 2. Extraia os dados de req.body
+  const { nome, email, senhaHash, cidade, frase, planosFuturos } = req.body;
+  // 3. Use try/catch:
+  //    - No try: prisma.aluno.update() e retorne o aluno atualizado
+  //    - No catch: retorne status 404 com { erro: 'Aluno não encontrado' }
+  try {
+    const aluno = await prisma.aluno.update({ 
+      where: { id: Number(id) }, 
+      data: { nome, email, senhaHash, cidade, frase, planosFuturos }, 
+      select: selectSemSenha,
+    });
+    res.status(201).json(aluno);
+  } catch (erro) {
+    res.status(404).json({ erro: 'Aluno não encontrado' });  // retorna null em vez de quebrar o programa
+  }
 }
 
 // 🎯 DELETE /alunos/:id — deleta um aluno
@@ -69,5 +86,18 @@ export async function atualizarAluno(req, res) {
 // Dica: retorne status 204 (sem conteúdo) com res.status(204).end()
 // Dica: se o aluno não existir, o Prisma lança um erro — use try/catch
 export async function deletarAluno(req, res) {
-  // implemente aqui
+  // 1. Extraia o id de req.params
+  const { id } = req.params;
+  // 2. Use try/catch:
+  //    - No try: prisma.aluno.delete() e retorne res.status(204).end()
+  //    - No catch: retorne status 404 com { erro: 'Aluno não encontrado' }
+  try {
+    await prisma.aluno.delete({ 
+      where: { id: Number(id) }, 
+    });
+    res.status(204).end(alunos);
+  } catch (erro) {
+    res.status(404).json({ erro: 'Aluno não encontrado' });  
+    // retorna null em vez de quebrar o programa
+  }
 }
