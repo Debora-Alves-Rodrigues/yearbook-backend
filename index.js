@@ -1,10 +1,11 @@
+import 'dotenv/config';   
 import express from 'express';             // importa o Express
 import logger from './middlewares/logger.js';   
 import alunosRouter from './routes/alunos.js'; // importa o router de alunos <- NOVO
 import mensagensRouter from './routes/mensagens.js'; // novo import
 
 const app = express();      // cria a aplicação Express
-const PORT = 3000;          // porta do servidor
+const PORT = process.env.PORT || 3000;  // lê do .env, com fallback para 3000
 
 app.use(express.json());    // 1º — parseia JSON do body
 app.use(logger);            // 2º — registra log de cada requisição
