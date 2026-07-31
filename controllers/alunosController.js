@@ -15,26 +15,34 @@ const selectSemSenha = {
 };
 
 // GET /alunos — lista todos os alunos
-export async function listarAlunos(req, res) {
-  const alunos = await prisma.aluno.findMany({
-    select: selectSemSenha, // retorna todos os campos EXCETO senhaHash
-  });
-  res.json(alunos); // responde com o array de alunos em JSON
+export async function listarAlunos(req, res, next) {  // adicione next aos parâmetros
+  try {
+    const alunos = await prisma.aluno.findMany({
+      select: selectSemSenha,
+    });
+    res.json(alunos);
+  } catch (erro) {
+    next(erro);  // passa o erro para o middleware global
+  }
 }
 
 // GET /alunos/:id — busca um aluno pelo ID
-export async function buscarAluno(req, res) {
-  const { id } = req.params; // extrai o :id da URL
-  const aluno = await prisma.aluno.findUnique({
-    where: { id: Number(id) }, // converte string → number
-    select: selectSemSenha,    // omite senhaHash
-  });
+export async function buscarAluno(req, res, next) {
+  try{
+    const { id } = req.params; // extrai o :id da URL
+    const aluno = await prisma.aluno.findUnique({
+      where: { id: Number(id) }, // converte string → number
+      select: selectSemSenha,    // omite senhaHash
+    });
 
-  if (!aluno) {
-    return res.status(404).json({ erro: 'Aluno não encontrado' }); // null → 404
+    if (!aluno) {
+      return res.status(404).json({ erro: 'Aluno não encontrado' }); // null → 404
+    }
+
+    res.json(aluno); // retorna o aluno encontrado
+  } catch(erro){
+    next(erro);
   }
-
-  res.json(aluno); // retorna o aluno encontrado
 }
 
 // --- Stubs para o desafio do aluno ---
@@ -44,16 +52,19 @@ export async function buscarAluno(req, res) {
 // Dica: os dados do aluno vêm de req.body (nome, email, senhaHash, cidade, frase, planosFuturos)
 // Dica: retorne status 201 com o aluno criado
 
-export async function criarAluno(req, res) {
-  // 1. Extraia os campos de req.body: nome, email, senhaHash, cidade, frase, planosFuturos
-  const { nome, email, senhaHash, cidade, frase, planosFuturos } = req.body;
-  // 2. Use prisma.aluno.create() com data e select: selectSemSenha
-  const alunoCriado = await prisma.aluno.create({ 
-    data: {nome, email, senhaHash, cidade, frase, planosFuturos}, 
-    select: selectSemSenha,
-  });
-  // 3. Retorne res.status(201).json(alunoCriado)
-  res.status(201).json(alunoCriado);
+export async function criarAluno(req, res, next) {
+  try{// 1. Extraia os campos de req.body: nome, email, senhaHash, cidade, frase, planosFuturos
+    const { nome, email, senhaHash, cidade, frase, planosFuturos } = req.body;
+    // 2. Use prisma.aluno.create() com data e select: selectSemSenha
+    const alunoCriado = await prisma.aluno.create({ 
+      data: {nome, email, senhaHash, cidade, frase, planosFuturos}, 
+      select: selectSemSenha,
+    });
+    // 3. Retorne res.status(201).json(alunoCriado)
+    res.status(201).json(alunoCriado);
+  } catch(erro){
+    next(erro);
+  }
 }
 
 // 🎯 PUT /alunos/:id — atualiza um aluno existente
@@ -61,7 +72,7 @@ export async function criarAluno(req, res) {
 // Dica: o id vem de req.params, os dados atualizados de req.body
 // Dica: se o aluno não existir, o Prisma lança um erro — use try/catch
 
-export async function atualizarAluno(req, res) {
+export async function atualizarAluno(req, res, next) {
   // 1. Extraia o id de req.params
   const { id } = req.params;
   // 2. Extraia os dados de req.body
@@ -85,7 +96,7 @@ export async function atualizarAluno(req, res) {
 // Dica: use prisma.aluno.delete({ where: { id: Number(id) } })
 // Dica: retorne status 204 (sem conteúdo) com res.status(204).end()
 // Dica: se o aluno não existir, o Prisma lança um erro — use try/catch
-export async function deletarAluno(req, res) {
+export async function deletarAluno(req, res, next) {
   // 1. Extraia o id de req.params
   const { id } = req.params;
   // 2. Use try/catch:
@@ -97,7 +108,6 @@ export async function deletarAluno(req, res) {
     });
     res.status(204).end();
   } catch (erro) {
-    res.status(404).json({ erro: 'Aluno não encontrado' });  
-    // retorna null em vez de quebrar o programa
+    res.status(404).json({ erro: 'Aluno não encontrado' }); // retorna null em vez de quebrar o programa
   }
 }

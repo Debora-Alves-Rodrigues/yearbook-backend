@@ -1,6 +1,7 @@
 import 'dotenv/config';   
 import express from 'express';             // importa o Express
 import logger from './middlewares/logger.js';   
+import tratarErro from './middlewares/erro.js';
 import alunosRouter from './routes/alunos.js'; // importa o router de alunos <- NOVO
 import mensagensRouter from './routes/mensagens.js'; // novo import
 
@@ -21,6 +22,8 @@ app.get('/status', (req, res) => {
 
 app.use('/alunos', alunosRouter);
 app.use('/mensagens', mensagensRouter); // registra rotas de mensagens
+
+app.use(tratarErro);
 
 if (process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
