@@ -15,7 +15,7 @@
     - O campo `senhaHash` nunca é retornado em nenhuma resposta
     - Erros seguem o formato `{ "erro": "mensagem descritiva" }`
 
-    ## Auth
+  ## Auth
 
     ### POST /auth/register
 
@@ -28,10 +28,8 @@
     {
       "nome": "Maria Silva",
       "email": "maria@email.com",
-      "senha": "minhasenha123",
+      "senhaHash": "minhasenha321",
       "cidade": "Salinas",
-      "frase": "Aqui começa o futuro.",
-      "planosFuturos": "Cursar Ciência da Computação na UFMG"
     }
     ```
 
@@ -43,8 +41,8 @@
       "nome": "Maria Silva",
       "email": "maria@email.com",
       "cidade": "Salinas",
-      "frase": "Aqui começa o futuro.",
-      "planosFuturos": "Cursar Ciência da Computação na UFMG",
+      "frase": null,
+      "planosFuturos": null,
       "fotoUrl": null,
       "role": "USER",
       "criadoEm": "2026-04-03T10:30:00.000Z"
@@ -105,26 +103,15 @@
 
     ```json
     {
-      "id": 1,
-      "nome": "Maria Tereza",
-      "email": "maria@email.com",
+      "id": 2,
+      "nome": "Tereza",
+      "email": "tereza@email.com",
       "cidade": "Cristália",
-      "frase": "Nunca desistir",
-      "planosFuturos": "Cursar Engenharia Aeroespacial na UFMG",
+      "frase": null,
+      "planosFuturos": null,
       "fotoUrl": null,
       "role": "USER",
       "criadoEm": "2026-04-03T10:30:00.000Z"
-    },
-    {
-      "id": 2,
-      "nome": "Isabelle Cardoso",
-      "email": "bell@email.com",
-      "cidade": "Taiobeiras",
-      "frase": "Ler é crescer",
-      "planosFuturos": "Cursar Letras na UFMG",
-      "fotoUrl": null,
-      "role": "USER",
-      "criadoEm": "2026-04-04T10:40:00.000Z"
     }
     ```
 
@@ -139,12 +126,12 @@
 
     ```json
     {
-      "id": 1,
-      "nome": "Maria Tereza",
-      "email": "maria@email.com",
+      "id": 2,
+      "nome": "Tereza",
+      "email": "tereza@email.com",
       "cidade": "Cristália",
-      "frase": "Nunca desistir",
-      "planosFuturos": "Cursar Engenharia Aeroespacial na UFMG",
+      "frase": null,
+      "planosFuturos": null,
       "fotoUrl": null,
       "role": "USER",
       "criadoEm": "2026-04-03T10:30:00.000Z"
@@ -163,22 +150,19 @@
 
     ```json
     {
-      "nome": "Débora Alves",
-      "cidade": "Salinas",
-      "frase":"Tudo posso Naquele que me fortalece",
-      "planosFuturos": "Ir para a faculdade",
-      "fotoURL": null,
+      "cidade": "Cristália",
     }
     ```
    - **Resposta de sucesso:** `200 OK`
 
    ```json
     {
-      "nome": "Débora Alves",
-      "cidade": "Piura",
-      "frase":"Tudo posso Naquele que me fortalece",
-      "planosFuturos": "Ir para a faculdade",
-      "fotoURL": null,
+      "nome": "Tereza",
+      "email": "tereza@email.com",
+      "senha": "minhasenha123",
+      "cidade": "Cristália",
+      "frase": "Aqui começa o futuro.",
+      "planosFuturos": "Cursar Ciência da Computação na UFMG"
     }
     ```
 
@@ -212,12 +196,13 @@
 
     ```json
     {
-      "idMensagem": 2,
+      "id": 2,
       "texto": "Boa tarde!",
-
-      autor{
-        "id": "4",
-        "nome": "Débora",
+      "imagemUrl": null,
+      "autorId": 2,
+      "criadoEm": "2026-04-03T10:30:00.000Z",
+      "autor"{
+        "nome": "Tereza",
         "fotoURL": null,
       }
     }
@@ -232,16 +217,20 @@
 
     ```json
     {
-      "texto": *Obrigatório,
-      "imagemUrl": null,
+      "texto": "Salve, turma! Último ano!",
+      "autorId": 2,
     }
     ```
 
     - **Resposta de sucesso:** `201 - Recurso criado`
     ```json
     {
-      "texto": "Bom dia caros colegas!",
+      
+      "id": 1,
+      "texto": "Salve, turma! Último ano!",
       "imagemUrl": null,
+      "autorId": 2,
+      "criadoEm": "2026-04-03T10:30:00.000Z"
     }
     ```
 
@@ -256,15 +245,8 @@
     - **Autenticação:** Bearer token
     - **Body:** Nenhum
 
+    - **Resposta de sucesso:** `204 - Nenhum conteúdo`
+
     - **Erros:**
       - `401` — Não logado
       - `403` — Não é o dono ou admin.
-    
-    
-  
-
-
-  
-
-
-
